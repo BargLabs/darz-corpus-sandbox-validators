@@ -1,0 +1,21 @@
+{
+  "format": "darz-lesson-0.2",
+  "id": "no-breakpoint-in-src",
+  "statement": "Library code under src/ never carries a breakpoint() call: an agent debugging a failing test must remove it before it commits.",
+  "owner": "@houman44",
+  "kind": "model_behaviour",
+  "evidence": [
+    {
+      "kind": "url",
+      "ref": "https://github.com/houman44/lab_notes/issues/291"
+    }
+  ],
+  "check": {
+    "kind": "forbid",
+    "paths": [
+      "src/**/*.py"
+    ],
+    "pattern": "breakpoint()",
+    "match": "literal"
+  }
+}
